@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anglesey Property Services | Builders, Joinery & Renovations</title>
+<meta name="description" content="Family-run builders near the north coast of Anglesey. General building work, bespoke joinery, handyman services, bathrooms and kitchens across Anglesey and Gwynedd." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#070b12;
+    --bg-2:#0b1320;
+    --panel:#0f1a2b;
+    --line:rgba(255,255,255,.1);
+    --line-2:rgba(255,255,255,.06);
+    --text:#eef3fb;
+    --muted:#96a4b8;
+    --gold:#f2b84b;
+    --gold-2:#ffd98a;
+    --teal:#43d6cf;
+    --blue:#6aa7ff;
+    --radius:24px;
+    --shadow:0 24px 60px rgba(0,0,0,.45);
+    --font:'Manrope',system-ui,-apple-system,Segoe UI,sans-serif;
+    --display:'Fraunces',Georgia,serif;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--text);
+    background:
+      radial-gradient(1100px 600px at 85% -10%, rgba(67,214,207,.12), transparent 60%),
+      radial-gradient(900px 520px at 5% 20%, rgba(242,184,75,.09), transparent 60%),
+      var(--bg);
+    overflow-x:hidden;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit}
+  ::selection{background:rgba(242,184,75,.35);color:#fff}
+
+  .container{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+  .section{padding:92px 0;position:relative;scroll-margin-top:90px}
+  .section-head{max-width:760px;margin-bottom:44px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:14px;
+  }
+  .kicker::before{content:'';width:26px;height:1px;background:linear-gradient(90deg,var(--teal),transparent)}
+  h2{
+    font-family:var(--display);
+    font-size:clamp(2.1rem,4.5vw,3.55rem);
+    line-height:1.04;
+    letter-spacing:-.025em;
+    margin:0 0 14px;
+    font-weight:700;
+  }
+  .section-head p{color:var(--muted);font-size:1.02rem;max-width:620px;margin:0}
+  .grad-text{
+    background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--teal));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+
+  /* ============ CURSOR GLOW ============ */
+  .cursor-glow{
+    position:fixed;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(242,184,75,.10),transparent 65%);
+    pointer-events:none;z-index:3;transform:translate(-50%,-50%);
+    opacity:0;transition:opacity .4s;
+  }
+  @media (hover:hover){.cursor-glow{opacity:1}}
+
+  /* ============ HEADER ============ */
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background .35s,border-color .35s,backdrop-filter .35s;
+    border-bottom:1px solid transparent;
+  }
+  .site-header.scrolled{
+    background:rgba(7,11,18,.82);
+    backdrop-filter:blur(18px);
+    border-bottom-color:var(--line);
+  }
+  .header-inner{
+    height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{
+    width:44px;height:44px;border-radius:13px;flex:0 0 44px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--gold-2),var(--gold),#c88a12);
+    color:#1a1204;font-family:var(--display);font-size:20px;font-weight:700;
+    box-shadow:0 0 26px rgba(242,184,75,.38);
+    transform:rotate(-5deg);
+  }
+  .brand-text{min-width:0}
+  .brand-text strong{display:block;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+  .brand-text small{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a{
+    position:relative;font-size:13.5px;font-weight:600;color:var(--muted);
+    transition:color .25s;padding:6px 0;
+  }
+  .nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1.5px;
+    background:var(--gold);transition:width .25s;
+  }
+  .nav a:hover,.nav a.active{color:var(--gold-2)}
+  .nav a:hover::after,.nav a.active::after{width:100%}
+  .header-actions{display:flex;align-items:center;gap:12px}
+  .phone-pill{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:11px 17px;border-radius:999px;
+    background:rgba(242,184,75,.10);
+    border:1px solid rgba(242,184,75,.32);
+    color:var(--gold-2);font-size:13px;font-weight:700;
+    transition:.25s;white-space:nowrap;
+  }
+  .phone-pill:hover{background:rgba(242,184,75,.18);border-color:rgba(242,184,75,.6)}
+  .phone-pill svg{width:15px;height:15px}
+  .menu-toggle{
+    display:none;width:44px;height:44px;border-radius:12px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    color:var(--gold);cursor:pointer;
+  }
+  .mobile-menu{
+    position:fixed;top:78px;left:0;right:0;z-index:99;
+    display:none;flex-direction:column;gap:2px;
+    padding:16px 20px 22px;
+    background:rgba(7,11,18,.97);
+    backdrop-filter:blur(22px);
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{
+    padding:13px 12px;border-radius:12px;font-size:15px;font-weight:600;color:var(--text);
+  }
+  .mobile-menu a:hover{background:rgba(255,255,255,.05);color:var(--gold-2)}
+  .mobile-menu .phone-pill{margin-top:8px;justify-content:center}
+
+  /* ============ HERO ============ */
+  .hero{position:relative;padding:132px 0 34px;overflow:hidden}
+  .hero::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 20%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 20%,transparent 75%);
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.06fr .94fr;gap:46px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 14px;border-radius:999px;
+    background:rgba(67,214,207,.09);
+    border:1px solid rgba(67,214,207,.25);
+    color:var(--teal);font-size:11px;font-weight:800;
+    letter-spacing:.12em;text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(2.8rem,5.8vw,5.05rem);
+    line-height:.98;
+    letter-spacing:-.04em;
+    margin:0 0 22px;
+    font-weight:700;
+  }
+  .hero h1 span{display:block}
+  .hero-copy p{
+    color:var(--muted);font-size:1.08rem;max-width:560px;margin:0 0 30px;
+  }
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 22px;border-radius:999px;
+    font-size:13.5px;font-weight:800;letter-spacing:.01em;
+    transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;
+    cursor:pointer;border:0;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--gold-2),var(--gold),#c88a12);
+    color:#1a1204;
+    box-shadow:0 10px 34px rgba(242,184,75,.32);
+  }
+  .btn-primary:hover{box-shadow:0 16px 44px rgba(242,184,75,.48)}
+  .btn-ghost{
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--line);
+    color:var(--text);
+    backdrop-filter:blur(10px);
+  }
+  .btn-ghost:hover{border-color:rgba(67,214,207,.55);color:var(--teal)}
+  .btn svg{width:16px;height:16px}
+  .hero-proof{
+    display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:12px;font-weight:600;
+  }
+  .hero-proof span{display:inline-flex;align-items:center;gap:7px}
+  .hero-proof svg{width:14px;height:14px;color:var(--teal)}
+
+  /* HERO VISUAL */
+  .hero-visual{
+    position:relative;height:540px;border-radius:28px;overflow:hidden;
+    background:
+      radial-gradient(circle at 50% 45%,rgba(67,214,207,.14),transparent 45%),
+      radial-gradient(circle at 74% 62%,rgba(242,184,75,.14),transparent 50%),
+      linear-gradient(160deg,rgba(15,26,43,.9),rgba(7,11,18,.98));
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .hero-visual::after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:radial-gradient(ellipse at 50% 50%,#000 10%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 10%,transparent 75%);
+  }
+  #hero-canvas{
+    position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;
+  }
+  .float-tag{
+    position:absolute;z-index:2;
+    padding:10px 14px;border-radius:14px;
+    background:rgba(7,11,18,.72);
+    border:1px solid var(--line);
+    backdrop-filter:blur(12px);
+    font-size:11px;font-weight:800;letter-spacing:.02em;
+    color:var(--text);
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+    animation:bob 5.5s ease-in-out infinite;
+  }
+  .float-tag small{display:block;font-weight:500;color:var(--muted);font-size:10px;letter-spacing:.04em;margin-top:2px}
+  .tag-1{top:22px;left:20px;animation-delay:-1s}
+  .tag-2{right:18px;top:38%;animation-delay:-2.4s}
+  .tag-3{left:22px;bottom:24px;animation-delay:-.4s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  .hero-stats{
+    position:relative;z-index:2;margin-top:46px;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:22px;overflow:hidden;
+    background:var(--line);gap:1px;
+  }
+  .stat{background:rgba(7,11,18,.72);padding:20px 22px}
+  .stat strong{
+    display:block;font-family:var(--display);font-size:1.28rem;color:var(--gold-2);
+    line-height:1.15;margin-bottom:3px;
+  }
+  .stat span{color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.03em}
+
+  /* ============ TICKER ============ */
+  .ticker{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;background:rgba(255,255,255,.018);margin-top:30px;
+  }
+  .ticker-track{
+    display:flex;width:max-content;
+    animation:marquee 28s linear infinite;
+  }
+  .ticker-group{
+    display:flex;align-items:center;gap:34px;
+    padding:14px 34px 14px 0;
+    font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);white-space:nowrap;
+  }
+  .ticker-group::after{content:'✦';color:var(--gold);font-size:12px}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ============ SERVICES ============ */
+  .services-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .service-card{
+    grid-column:span 2;
+    position:relative;overflow:hidden;
+    padding:28px;border-radius:var(--radius);
+    background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+    border:1px solid var(--line);
+    transition:border-color .35s,box-shadow .35s;
+    transform-style:preserve-3d;will-change:transform;
+  }
+  .service-card:nth-child(4),.service-card:nth-child(5){grid-column:span 3}
+  .service-card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(242,184,75,.14),transparent 48%);
+    opacity:0;transition:opacity .3s;pointer-events:none;
+  }
+  .service-card:hover::before{opacity:1}
+  .service-card:hover{border-color:rgba(242,184,75,.4);box-shadow:0 24px 60px rgba(0,0,0,.42)}
+  .icon-box{
+    width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(242,184,75,.18),rgba(67,214,207,.11));
+    border:1px solid rgba(242,184,75,.26);
+    color:var(--gold-2);margin-bottom:20px;
+  }
+  .icon-box svg{width:25px;height:25px}
+  .service-card h3{
+    font-family:var(--display);font-size:1.25rem;line-height:1.2;margin:0 0 9px;
+    font-weight:700;
+  }
+  .service-card p{color:var(--muted);font-size:.93rem;margin:0 0 20px}
+  .arrow-link{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--teal);transition:gap .25s,color .25s;
+  }
+  .arrow-link:hover{gap:12px;color:var(--gold-2)}
+  .arrow-link svg{width:14px;height:14px}
+
+  /* ============ PROJECTS ============ */
+  .projects-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+  .projects-head-row .section-head{margin-bottom:0}
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .project-card{
+    position:relative;min-height:470px;border-radius:26px;overflow:hidden;
+    border:1px solid var(--line);background:#0d1727;
+    transform-style:preserve-3d;will-change:transform;
+    transition:box-shadow .4s,border-color .4s;
+  }
+  .project-card:hover{border-color:rgba(67,214,207,.4);box-shadow:0 30px 70px rgba(0,0,0,.52)}
+  .project-card img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    filter:saturate(.86) brightness(.72);
+    transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .6s;
+  }
+  .project-card:hover img{transform:scale(1.07);filter:saturate(1) brightness(.82)}
+  .project-card::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(7,11,18,.04) 0%,rgba(7,11,18,.28) 42%,rgba(7,11,18,.96) 100%);
+  }
+  .project-content{position:absolute;left:0;right:0;bottom:0;padding:26px;z-index:2}
+  .project-tag{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 10px;border-radius:999px;
+    background:rgba(242,184,75,.14);
+    border:1px solid rgba(242,184,75,.34);
+    color:var(--gold-2);font-size:10px;font-weight:800;
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;
+  }
+  .project-card h3{
+    font-family:var(--display);font-size:1.5rem;line-height:1.12;margin:0 0 8px;
+    font-weight:700;
+  }
+  .project-card p{color:rgba(238,243,251,.72);font-size:.88rem;margin:0 0 14px}
+  .project-card .arrow-link{color:var(--gold-2)}
+  .project-card .arrow-link:hover{color:var(--teal)}
+
+  /* ============ ABOUT ============ */
+  .about-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+  .about-copy p{color:var(--muted);font-size:1.02rem;margin:0 0 22px}
+  .check-list{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+  .check-list li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:.94rem}
+  .check-list li strong{color:var(--text);font-weight:700}
+  .check-dot{
+    flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(67,214,207,.14);border:1px solid rgba(67,214,207,.4);
+    color:var(--teal);margin-top:2px;
+  }
+  .check-dot svg{width:12px;height:12px}
+
+  .about-card{
+    position:relative;overflow:hidden;border-radius:30px;
+    padding:36px;min-height:420px;
+    background:
+      radial-gradient(circle at 20% 15%,rgba(242,184,75,.18),transparent 45%),
+      radial-gradient(circle at 85% 80%,rgba(67,214,207,.18),transparent 48%),
+      linear-gradient(160deg,#0f1b2d,#070b12);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    transform:perspective(1100px) rotateY(-3deg) rotateX(2deg);
+  }
+  .about-card::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:38px 38px;
+    mask-image:radial-gradient(ellipse at 50% 50%,#000 10%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 10%,transparent 78%);
+  }
+  .about-card-inner{position:relative;z-index:1}
+  .monogram{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(5rem,10vw,8rem);line-height:.8;letter-spacing:-.06em;
+    background:linear-gradient(135deg,var(--gold-2),var(--gold),var(--teal));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:12px;
+  }
+  .about-card h3{
+    font-family:var(--display);font-size:1.6rem;line-height:1.15;margin:0 0 8px;
+    font-weight:700;
+  }
+  .about-card p{color:var(--muted);font-size:.92rem;margin:0 0 22px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    padding:7px 11px;border-radius:999px;
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--line);
+    font-size:11px;font-weight:700;color:var(--muted);
+  }
+  .chip.hot{color:var(--gold-2);border-color:rgba(242,184,75,.3);background:rgba(242,184,75,.08)}
+
+  /* ============ WHY US ============ */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .why-card{
+    position:relative;overflow:hidden;
+    padding:26px;border-radius:22px;
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--line);
+    transition:transform .35s,border-color .35s;
+  }
+  .why-card:hover{transform:translateY(-6px);border-color:rgba(67,214,207,.35)}
+  .why-num{
+    font-family:var(--display);font-size:2.3rem;line-height:1;
+    color:rgba(242,184,75,.35);margin-bottom:18px;
+  }
+  .why-card h3{font-family:var(--display);font-size:1.16rem;line-height:1.2;margin:0 0 8px}
+  .why-card p{color:var(--muted);font-size:.88rem;margin:0}
+
+  /* ============ CONTACT ============ */
+  .contact-shell{display:grid;grid-template-columns:1.02fr .98fr;gap:20px}
+  .contact-panel{
+    position:relative;overflow:hidden;
+    padding:38px;border-radius:28px;
+    background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid var(--line);
+  }
+  .contact-panel h2{font-size:clamp(2rem,4vw,3rem)}
+  .contact-panel > p{color:var(--muted);margin:0 0 28px;max-width:480px}
+  .contact-row{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+  .contact-row:last-child{margin-bottom:0}
+  .contact-ico{
+    width:44px;height:44px;flex:0 0 44px;border-radius:13px;
+    display:grid;place-items:center;
+    background:rgba(242,184,75,.1);border:1px solid rgba(242,184,75,.28);
+    color:var(--gold-2);
+  }
+  .contact-ico svg{width:19px;height:19px}
+  .contact-row small{
+    display:block;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:2px;
+  }
+  .contact-row a,.contact-row span:not(.contact-ico){
+    display:block;font-size:1rem;font-weight:700;color:var(--text);line-height:1.45;
+  }
+  .contact-row a:hover{color:var(--gold-2)}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .social-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .social-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 14px;border-radius:999px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    font-size:12px;font-weight:700;color:var(--muted);
+    transition:.25s;
+  }
+  .social-btn:hover{color:var(--gold-2);border-color:rgba(242,184,75,.4)}
+  .social-btn svg{width:14px;height:14px}
+
+  .map-panel{
+    position:relative;min-height:480px;border-radius:28px;overflow:hidden;
+    border:1px solid var(--line);background:#0b1320;
+  }
+  .map-panel iframe{
+    width:100%;height:100%;min-height:480px;border:0;display:block;
+    filter:grayscale(.35) contrast(1.06) brightness(.85);
+  }
+  .map-badge{
+    position:absolute;left:18px;bottom:18px;z-index:2;
+    padding:12px 15px;border-radius:14px;
+    background:rgba(7,11,18,.82);border:1px solid var(--line);
+    backdrop-filter:blur(12px);font-size:11px;font-weight:700;
+    color:var(--gold-2);
+  }
+  .map-badge small{display:block;color:var(--muted);font-weight:600;font-size:10px;margin-top:2px}
+
+  /* ============ FOOTER ============ */
+  footer{
+    border-top:1px solid var(--line);
+    padding:38px 0 42px;
+    background:rgba(7,11,18,.75);
+  }
+  .footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .footer-brand{display:flex;align-items:center;gap:12px}
+  .footer-brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  .footer-links{display:flex;flex-wrap:wrap;gap:22px;font-size:12px;font-weight:600;color:var(--muted)}
+  .footer-links a:hover{color:var(--gold-2)}
+  .footer-bottom{
+    margin-top:28px;padding-top:18px;border-top:1px solid var(--line-2);
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    font-size:11px;color:var(--muted);
+  }
+
+  /* ============ REVEAL ============ */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1024px){
+    .hero-inner{grid-template-columns:1fr;gap:32px}
+    .hero-visual{height:420px}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr}
+    .about-card{transform:none;min-height:360px}
+    .projects-grid{grid-template-columns:repeat(2,1fr)}
+    .project-card:last-child{grid-column:span 2;min-height:420px}
+    .why-grid{grid-template-columns:repeat(2,1fr)}
+    .contact-shell{grid-template-columns:1fr}
+  }
+  @media (max-width:820px){
+    .nav{display:none}
+    .phone-pill{display:none}
+    .menu-toggle{display:block}
+    .brand-text strong{font-size:12.5px}
+    .section{padding:72px 0}
+    .services-grid{grid-template-columns:1fr 1fr}
+    .service-card,.service-card:nth-child(4),.service-card:nth-child(5){grid-column:span 1}
+    .projects-grid{grid-template-columns:1fr}
+    .project-card:last-child{grid-column:auto}
+    .why-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .container{width:min(100% - 28px,1240px)}
+    .hero{padding-top:112px}
+    .hero-visual{height:340px;border-radius:22px}
+    .tag-1{top:12px;left:12px}
+    .tag-2{right:10px}
+    .tag-3{left:12px;bottom:12px}
+    .float-tag{font-size:9.5px;padding:8px 10px}
+    .hero-stats{grid-template-columns:1fr 1fr}
+    .stat{padding:16px}
+    .stat strong{font-size:1.08rem}
+    .services-grid{grid-template-columns:1fr}
+    .contact-panel{padding:26px}
+    .map-panel,.map-panel iframe{min-height:340px}
+    .footer-inner{flex-direction:column}
+    .cursor-glow{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- SVG ICON LIBRARY -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+  </symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 6 9 17l-5-5"/>
+  </symbol>
+  <symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M9 9h.01"/><path d="M15 9h.01"/><path d="M9 13h.01"/><path d="M15 13h.01"/>
+  </symbol>
+  <symbol id="i-saw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 3 21 10l-3 3-7-7Z"/><path d="m10 7-7 7 4 4 7-7"/><path d="m3 21 5-5"/>
+  </symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a2 2 0 1 0 2.8 2.8l6-6a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.8-2.8 2.1-2.1Z"/>
+  </symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"/><path d="M6 12V5a2 2 0 0 1 4 0"/><path d="m8 19-1 2"/><path d="m16 19 1 2"/>
+  </symbol>
+  <symbol id="i-kitchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 10h16"/><path d="M8 6h.01"/><path d="M8 14h.01"/><path d="M12 6h4"/><path d="M12 14h4"/>
+  </symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+  </symbol>
+  <symbol id="i-pinterest" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.7 1.3 1.5 0 .9-.6 2.2-.9 3.4-.3 1.1.5 2 1.6 2 1.9 0 3.4-2 3.4-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.2-4.8 4.6 0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.5-.7-2.4-2.9-2.4-4.6 0-3.7 2.7-7.2 7.8-7.2 4.1 0 7.3 2.9 7.3 6.8 0 4.1-2.5 7.3-6.1 7.3-1.2 0-2.3-.6-2.7-1.4l-.7 2.7c-.3 1-.9 2.1-1.4 2.9A10 10 0 1 0 12 2z"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/>
+  </symbol>
+</svg>
+
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Anglesey Property Services home">
+      <span class="brand-mark">A</span>
+      <span class="brand-text">
+        <strong>Anglesey Property Services</strong>
+        <small>Build · Renovate · Restore</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="phone-pill" href="tel:01407710630">
+        <svg><use href="#i-phone"/></svg>
+        01407 710630
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a class="phone-pill" href="tel:01407710630">
+      <svg><use href="#i-phone"/></svg>
+      01407 710630
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Family-run · Anglesey &amp; Gwynedd</div>
+          <h1>
+            Built with care.
+            <span class="grad-text">Finished to last.</span>
+          </h1>
+          <p>
+            Home for all property repairs, improvements and maintenance. From bespoke joinery
+            and full bathroom makeovers to general building work — one local team, start to finish.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">
+              Start a conversation
+              <svg><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#projects">See recent projects</a>
+          </div>
+          <div class="hero-proof">
+            <span><svg><use href="#i-check"/></svg> Bespoke joinery</span>
+            <span><svg><use href="#i-check"/></svg> Fixed handyman rates</span>
+            <span><svg><use href="#i-check"/></svg> Design help available</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="heroVisual" aria-label="Animated 3D house blueprint">
+          <canvas id="hero-canvas" aria-hidden="true"></canvas>
+          <div class="float-tag tag-1">General building<small>Roofing · plumbing · plastering</small></div>
+          <div class="float-tag tag-2">Bespoke kitchens<small>Islands · pantries · worktops</small></div>
+          <div class="float-tag tag-3">Bathroom makeovers<small>Design help included</small></div>
+        </div>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat"><strong>Family-run</strong><span>Local business, north coast</span></div>
+        <div class="stat"><strong>Anglesey &amp; Gwynedd</strong><span>Coverage area</span></div>
+        <div class="stat"><strong>5 core services</strong><span>Building to bathrooms</span></div>
+        <div class="stat"><strong>Fixed rates</strong><span>Handyman services</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>General building work</span><span>Bespoke joinery</span><span>Bathrooms</span><span>Kitchens</span><span>Handyman services</span><span>Anglesey &amp; Gwynedd</span>
+      </div>
+      <div class="ticker-group">
+        <span>General building work</span><span>Bespoke joinery</span><span>Bathrooms</span><span>Kitchens</span><span>Handyman services</span><span>Anglesey &amp; Gwynedd</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="kicker">Our services</div>
+        <h2>Everything under one roof</h2>
+        <p>A full range of building trades and bespoke craftsmanship — from first fix to final finish.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal" data-tilt>
+          <div class="icon-box"><svg><use href="#i-build"/></svg></div>
+          <h3>General Building Work</h3>
+          <p>We offer a full range of building trades including plastering, plumbing, ground works, electrical, and roofing.</p>
+          <a class="arrow-link" href="http://pin.it/a7APq2M" target="_blank" rel="noopener">
+            Explore on Pinterest <svg><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+
+        <article class="service-card reveal" data-tilt>
+          <div class="icon-box"><svg><use href="#i-saw"/></svg></div>
+          <h3>Joinery &amp; Carpentry</h3>
+          <p>Onsite carpentry, bespoke cupboards, kitchen islands, pantries, staircases and garden buildings.</p>
+          <a class="arrow-link" href="http://pin.it/RUUcr66" target="_blank" rel="noopener">
+            Explore on Pinterest <svg><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+
+        <article class="service-card reveal" data-tilt>
+          <div class="icon-box"><svg><use href="#i-wrench"/></svg></div>
+          <h3>Handyman Services</h3>
+          <p>A full range of handyman services with fixed rates — clear pricing and no surprises.</p>
+          <a class="arrow-link" href="http://pin.it/a7APq2M" target="_blank" rel="noopener">
+            Explore on Pinterest <svg><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+
+        <article class="service-card reveal" data-tilt>
+          <div class="icon-box"><svg><use href="#i-bath"/></svg></div>
+          <h3>Bathrooms</h3>
+          <p>A complete service for bathroom makeovers from start to finish, including help with design and tiling.</p>
+          <a class="arrow-link" href="http://pin.it/sPOH88p" target="_blank" rel="noopener">
+            Explore on Pinterest <svg><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+
+        <article class="service-card reveal" data-tilt>
+          <div class="icon-box"><svg><use href="#i-kitchen"/></svg></div>
+          <h3>Kitchens</h3>
+          <p>New kitchens from local suppliers, with bespoke islands and pantries. We can also help with design.</p>
+          <a class="arrow-link" href="http://pin.it/RNAAiro" target="_blank" rel="noopener">
+            Explore on Pinterest <svg><use href="#i-arrow"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="projects-head-row reveal">
+        <div class="section-head">
+          <div class="kicker">Recent projects</div>
+          <h2>Some of our recent work</h2>
+          <p>Real projects, real finishes — see more photos on our Pinterest.</p>
+        </div>
+        <a class="btn btn-ghost" href="http://pin.it/JbYRIzX" target="_blank" rel="noopener">
+          View full gallery on Pinterest <svg><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal" data-tilt>
+          <img
+            src="https://www.angleseypropertyservices.co.uk/images/bathroom.jpg"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&amp;fit=crop&amp;w=1200&amp;q=80';"
+            alt="Recent bathroom project with grey tiles, free-standing bath and walk-in shower"
+            loading="lazy"
+          />
+          <div class="project-content">
+            <span class="project-tag">Bathroom</span>
+            <h3>Grey tiled wet room</h3>
+            <p>Free-standing bath and walk-in shower with three shades of grey tiles, brushed steel trims and a solid-surface granite shelf.</p>
+            <a class="arrow-link" href="http://pin.it/sPOH88p" target="_blank" rel="noopener">
+              See bathroom pictures <svg><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tilt>
+          <img
+            src="https://www.angleseypropertyservices.co.uk/images/bootroom.jpg"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80';"
+            alt="Bespoke entranceway bootroom with oak bench, panelling and hidden storage"
+            loading="lazy"
+          />
+          <div class="project-content">
+            <span class="project-tag">Bespoke joinery</span>
+            <h3>Entranceway bootroom</h3>
+            <p>Hidden shoe and boot racks, wicker drawers, oak bench seating and reed-and-bead panelling in F&amp;B Elephants Breath.</p>
+            <a class="arrow-link" href="http://pin.it/RUUcr66" target="_blank" rel="noopener">
+              See joinery pictures <svg><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tilt>
+          <img
+            src="https://www.angleseypropertyservices.co.uk/images/pantry.jpg"
+            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&amp;fit=crop&amp;w=1200&amp;q=80';"
+            alt="Bespoke kitchen island and pantry with cream worktops and olive green cabinetry"
+            loading="lazy"
+          />
+          <div class="project-content">
+            <span class="project-tag">Kitchen</span>
+            <h3>Bespoke kitchen &amp; pantry</h3>
+            <p>Unique island and pantry in moisture-resistant MDF and ash hardwood, cream solid-surface worktops and olive green paint.</p>
+            <a class="arrow-link" href="http://pin.it/RNAAiro" target="_blank" rel="noopener">
+              See kitchen project <svg><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <div class="kicker">About us</div>
+          <h2>A family business on the north coast</h2>
+          <p>
+            Anglesey Property Services is a family business based near the north coast of Anglesey.
+            We cover Anglesey and Gwynedd with honest pricing, careful workmanship and a hands-on approach.
+          </p>
+          <ul class="check-list">
+            <li>
+              <span class="check-dot"><svg><use href="#i-check"/></svg></span>
+              <span><strong>Local &amp; trusted</strong> — based on Anglesey, serving Anglesey and Gwynedd.</span>
+            </li>
+            <li>
+              <span class="check-dot"><svg><use href="#i-check"/></svg></span>
+              <span><strong>Design help included</strong> — support with bathroom and kitchen design.</span>
+            </li>
+            <li>
+              <span class="check-dot"><svg><use href="#i-check"/></svg></span>
+              <span><strong>Bespoke craft</strong> — oak, ash, MDF and hand-finished paintwork.</span>
+            </li>
+            <li>
+              <span class="check-dot"><svg><use href="#i-check"/></svg></span>
+              <span><strong>Fixed handyman rates</strong> — clear pricing for everyday repairs.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="about-card reveal">
+          <div class="about-card-inner">
+            <div class="monogram">APS</div>
+            <h3>One local team.<br>Every room covered.</h3>
+            <p>From structural work and roofing to the final coat of paint, we bring the right trades together under one roof.</p>
+            <div class="chips">
+              <span class="chip hot">Anglesey</span>
+              <span class="chip hot">Gwynedd</span>
+              <span class="chip">Llanfechell</span>
+              <span class="chip">Cemaes</span>
+              <span class="chip">Benllech</span>
+              <span class="chip">Holyhead</span>
+              <span class="chip">Menai Bridge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="kicker">Why Anglesey Property Services</div>
+        <h2>Built on local trust</h2>
+        <p>Practical, reliable and detail-led — whether it is a full renovation or a small repair.</p>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <div class="why-num">01</div>
+          <h3>One team, all trades</h3>
+          <p>Plastering, plumbing, ground works, electrical and roofing — coordinated by one local team.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="why-num">02</div>
+          <h3>Bespoke joinery</h3>
+          <p>Made-to-measure cupboards, kitchen islands, pantries, staircases and garden buildings.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="why-num">03</div>
+          <h3>Design support</h3>
+          <p>Help with bathroom and kitchen design so the finished space works for your home.</p>
+        </article>
+        <article class="why-card reveal">
+          <div class="why-num">04</div>
+          <h3>Fixed-rate handyman</h3>
+          <p>Straightforward pricing for repairs and maintenance, with no hourly surprises.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-shell">
+        <div class="contact-panel reveal">
+          <div class="kicker">Get in touch</div>
+          <h2>Let’s talk about your project</h2>
+          <p>Call, email or message us — we’re happy to chat through repairs, renovations or a full room transformation.</p>
+
+          <div class="contact-row">
+            <span class="contact-ico"><svg><use href="#i-pin"/></svg></span>
+            <div>
+              <small>Address</small>
+              <span>Plas Newydd, Llanfechell, Anglesey, LL68 0RG</span>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-ico"><svg><use href="#i-phone"/></svg></span>
+            <div>
+              <small>Phone</small>
+              <a href="tel:01407710630">01407 710630</a>
+              <a href="tel:07713086723">07713 08 67 23</a>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-ico"><svg><use href="#i-mail"/></svg></span>
+            <div>
+              <small>Email</small>
+              <a href="mailto:angleseyps@gmail.com">angleseyps@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="tel:01407710630">
+              Call 01407 710630 <svg><use href="#i-phone"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="mailto:angleseyps@gmail.com">
+              Email us <svg><use href="#i-mail"/></svg>
+            </a>
+          </div>
+
+          <div class="social-row">
+            <a class="social-btn" href="https://www.facebook.com/Anglesey-Property-Services-149452492298718/" target="_blank" rel="noopener">
+              <svg><use href="#i-facebook"/></svg> Facebook
+            </a>
+            <a class="social-btn" href="http://pin.it/JbYRIzX" target="_blank" rel="noopener">
+              <svg><use href="#i-pinterest"/></svg> Pinterest
+            </a>
+          </div>
+        </div>
+
+        <div class="map-panel reveal">
+          <iframe
+            src="https://www.google.com/maps?q=Llanfechell%2C%20Anglesey&amp;output=embed"
+            title="Map showing Llanfechell, Anglesey"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div class="map-badge">
+            Based in Llanfechell
+            <small>Covering Anglesey &amp; Gwynedd</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">A</span>
+        <div class="brand-text">
+          <strong>Anglesey Property Services</strong>
+          <small>Family-run builders · Anglesey &amp; Gwynedd</small>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="http://pin.it/JbYRIzX" target="_blank" rel="noopener">Pinterest</a>
+        <a href="https://www.facebook.com/Anglesey-Property-Services-149452492298718/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Anglesey Property Services. All rights reserved.</span>
+      <span>Redesigned concept · Single-file 3D animated preview</span>
+    </div>
+  </div>
+</footer>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* =========================================================
+   3D HERO — animated house blueprint
+   ========================================================= */
+(function initHero3D () {
+  const canvas = document.getElementById('hero-canvas');
+  const holder = document.getElementById('heroVisual');
+  if (!canvas || !holder || !window.THREE) return;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  if ('outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
+  if ('toneMapping' in renderer) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+  }
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x070b12, 0.032);
+
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  camera.position.set(0, 2.25, 11.6);
+  camera.lookAt(0, 0.75, 0);
+
+  // Lights
+  scene.add(new THREE.AmbientLight(0xffffff, 0.62));
+
+  const key = new THREE.DirectionalLight(0xffd58a, 1.8);
+  key.position.set(6, 9, 11);
+  scene.add(key);
+
+  const rim = new THREE.PointLight(0x43d6cf, 2.4, 34);
+  rim.position.set(-7, 2, 8);
+  scene.add(rim);
+
+  const fill = new THREE.PointLight(0x6aa7ff, 1.7, 34);
+  fill.position.set(6, -3, 7);
+  scene.add(fill);
+
+  // Materials
+  const bodyMat = new THREE.MeshStandardMaterial({
+    color: 0x12233a, metalness: 0.62, roughness: 0.34
+  });
+  const roofMat = new THREE.MeshStandardMaterial({
+    color: 0x0a1a2c, metalness: 0.5, roughness: 0.4
+  });
+  const doorMat = new THREE.MeshStandardMaterial({
+    color: 0xf2b84b, metalness: 0.7, roughness: 0.26,
+    emissive: 0x4a2c00, emissiveIntensity: 0.45
+  });
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0x7fe7ff, metalness: 0.2, roughness: 0.1,
+    emissive: 0x1e7f9c, emissiveIntensity: 0.95
+  });
+  const slabMat = new THREE.MeshStandardMaterial({
+    color: 0x0a1421, metalness: 0.3, roughness: 0.72
+  });
+
+  function addEdges (mesh, color, opacity) {
+    const edges = new THREE.EdgesGeometry(mesh.geometry);
+    const line = new THREE.LineSegments(
+      edges,
+      new THREE.LineBasicMaterial({ color, transparent: true, opacity: opacity ?? 0.8 })
+    );
+    mesh.add(line);
+  }
+
+  // House group
+  const house = new THREE.Group();
+  house.position.y = -0.16;
+  scene.add(house);
+
+  // Main body
+  const body = new THREE.Mesh(new THREE.BoxGeometry(4.1, 2.7, 3.0), bodyMat);
+  body.position.y = 0.05;
+  house.add(body);
+  addEdges(body, 0x43d6cf, 0.72);
+
+  // Roof (pyramid)
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(3.25, 2.0, 4), roofMat);
+  roof.position.y = 2.42;
+  roof.rotation.y = Math.PI / 4;
+  house.add(roof);
+  addEdges(roof, 0xf2b84b, 0.9);
+
+  // Chimney
+  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.25, 0.55), bodyMat);
+  chimney.position.set(1.05, 3.0, -0.55);
+  house.add(chimney);
+  addEdges(chimney, 0xf2b84b, 0.62);
+
+  // Door
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.65, 1.35, 0.09), doorMat);
+  door.position.set(0, -0.62, 1.52);
+  house.add(door);
+  addEdges(door, 0xffe6b0, 0.92);
+
+  // Front windows
+  const winGeo = new THREE.BoxGeometry(0.85, 0.8, 0.08);
+  [-1.2, 1.2].forEach((x) => {
+    const win = new THREE.Mesh(winGeo, glassMat);
+    win.position.set(x, 0.45, 1.52);
+    house.add(win);
+    addEdges(win, 0xd9fbff, 0.85);
+  });
+
+  // Side window
+  const sideWin = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.8, 0.85), glassMat);
+  sideWin.position.set(2.07, 0.45, 0);
+  house.add(sideWin);
+  addEdges(sideWin, 0xd9fbff, 0.85);
+
+  // Foundation slab
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(4.9, 0.18, 3.8), slabMat);
+  slab.position.y = -1.42;
+  house.add(slab);
+  addEdges(slab, 0x43d6cf, 0.36);
+
+  // Front steps
+  for (let i = 0; i < 2; i++) {
+    const step = new THREE.Mesh(
+      new THREE.BoxGeometry(1.3 + i * 0.3, 0.16, 0.55),
+      new THREE.MeshStandardMaterial({ color: 0x0d1a2b, metalness: 0.2, roughness: 0.8 })
+    );
+    step.position.set(0, -1.28 - i * 0.16, 1.95 + i * 0.35);
+    house.add(step);
+    addEdges(step, 0x43d6cf, 0.32);
+  }
+
+  // Floating blocks around the house
+  const floaters = new THREE.Group();
+  house.add(floaters);
+
+  const floatGeos = [
+    new THREE.BoxGeometry(0.22, 0.22, 0.22),
+    new THREE.BoxGeometry(0.36, 0.14, 0.14),
+    new THREE.BoxGeometry(0.14, 0.32, 0.14)
+  ];
+  const floatMats = [
+    new THREE.MeshStandardMaterial({ color: 0xf2b84b, metalness: 0.82, roughness: 0.2, emissive: 0x4a2c00, emissiveIntensity: 0.6 }),
+    new THREE.MeshStandardMaterial({ color: 0x43d6cf, metalness: 0.72, roughness: 0.25, emissive: 0x063a38, emissiveIntensity: 0.6 }),
+    new THREE.MeshStandardMaterial({ color: 0x6aa7ff, metalness: 0.82, roughness: 0.25, emissive: 0x0b2554, emissiveIntensity: 0.6 })
+  ];
+
+  for (let i = 0; i < 18; i++) {
+    const m = new THREE.Mesh(floatGeos[i % 3], floatMats[i % 3]);
+    m.position.set(
+      (Math.random() - 0.5) * 8,
+      (Math.random() - 0.5) * 5 + 0.8,
+      (Math.random() - 0.5) * 5 - 0.5
+    );
+    m.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+    const s = 0.6 + Math.random() * 1.1;
+    m.scale.setScalar(s);
+    m.userData = {
+      rx: (Math.random() - 0.5) * 0.6,
+      ry: (Math.random() - 0.5) * 0.6,
+      rz: (Math.random() - 0.5) * 0.6,
+      fy: 0.4 + Math.random() * 0.7,
+      ph: Math.random() * Math.PI * 2,
+      y0: m.position.y
+    };
+    floaters.add(m);
+  }
+
+  // Ground grid
+  const grid = new THREE.GridHelper(28, 28, 0x43d6cf, 0x11263c);
+  grid.position.y = -1.52;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.28;
+  scene.add(grid);
+
+  // Glow ring
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(4.0, 0.018, 8, 90),
+    new THREE.MeshBasicMaterial({ color: 0x43d6cf, transparent: true, opacity: 0.3 })
+  );
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = -1.5;
+  scene.add(ring);
+
+  // Dust particles
+  const pCount = 300;
+  const pPos = new Float32Array(pCount * 3);
+  for (let i = 0; i < pCount * 3; i++) {
+    pPos[i] = (Math.random() - 0.5) * 20;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const particles = new THREE.Points(
+    pGeo,
+    new THREE.PointsMaterial({
+      color: 0xf2b84b,
+      size: 0.045,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    })
+  );
+  scene.add(particles);
+
+  // Pointer interaction
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  holder.addEventListener('pointermove', (e) => {
+    const r = holder.getBoundingClientRect();
+    pointer.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    pointer.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
+  });
+  holder.addEventListener('pointerleave', () => {
+    pointer.tx = 0;
+    pointer.ty = 0;
+  });
+
+  // Resize
+  function resize () {
+    const w = holder.clientWidth;
+    const h = holder.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(resize).observe(holder);
+  } else {
+    window.addEventListener('resize', resize);
+  }
+  resize();
+
+  // Animate
+  const clock = new THREE.Clock();
+  function animate () {
+    const t = clock.getElapsedTime();
+
+    pointer.x += (pointer.tx - pointer.x) * 0.05;
+    pointer.y += (pointer.ty - pointer.y) * 0.05;
+
+    house.rotation.y = -0.55 + Math.sin(t * 0.35) * 0.18 + pointer.x * 0.4;
+    house.rotation.x = 0.06 + pointer.y * 0.1;
+    house.position.y = -0.16 + Math.sin(t * 0.8) * 0.06;
+
+    floaters.children.forEach((m) => {
+      m.rotation.x += m.userData.rx * 0.008;
+      m.rotation.y += m.userData.ry * 0.008;
+      m.rotation.z += m.userData.rz * 0.008;
+      m.position.y = m.userData.y0 + Math.sin(t * m.userData.fy + m.userData.ph) * 0.35;
+    });
+
+    particles.rotation.y = t * 0.03;
+    particles.rotation.x = t * 0.008;
+
+    ring.rotation.z = t * 0.04;
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* =========================================================
+   UI — header, mobile menu, reveal, tilt, cursor
+   ========================================================= */
+(function initUI () {
+  const header = document.getElementById('siteHeader');
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  function onScroll () {
+    header.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+    mobileMenu.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  }
+
+  // Active nav
+  const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const navObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((a) => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => navObs.observe(s));
+  }
+
+  // 3D tilt cards
+  const tiltEls = document.querySelectorAll('[data-tilt]');
+  const canHover = window.matchMedia('(hover: hover)').matches;
+
+  tiltEls.forEach((card) => {
+    if (!canHover) return;
+
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+
+      card.style.transform =
+        `perspective(950px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-5px)`;
+
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // Cursor glow
+  const glow = document.getElementById('cursorGlow');
+  if (glow && canHover) {
+    window.addEventListener('pointermove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    }, { passive: true });
+  }
+
+  // Year
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>
